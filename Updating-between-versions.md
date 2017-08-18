@@ -14,7 +14,7 @@ perl -p -i -e 's/downloads\/latest/downloads\/archive/' Dockerfile
 git add Dockerfile && git commit -m 'Updated URL'
 ```
 
-#### Delete the remote and local tag
+#### Delete the current latest remote and local tag
 ```
 git push --delete origin 17.02.5
 git tag --delete 17.02.5
