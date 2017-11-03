@@ -43,3 +43,23 @@ git tag 17.02.6
 git push
 git push --tags
 ```
+
+## Script
+```
+export OLDSLURM=
+export NEWSLURM=
+perl -p -i -e 's/downloads\/latest/downloads\/archive/' Dockerfile
+git add Dockerfile && git commit -m 'Updated URL'
+git push --delete origin $OLDSLURM
+git tag --delete $OLDSLURM
+git tag $OLDSLURM
+```
+Make edits and then:
+
+```
+git add Dockerfile
+git commit -m 'Updated Slurm to $NEWSLURM'
+git tag $NEWSLURM
+git push
+git push --tags
+```
